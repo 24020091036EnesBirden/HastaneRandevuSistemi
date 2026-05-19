@@ -1,0 +1,66 @@
+﻿@model HastaneRandevuSistemi.Models.RandevuViewModel
+
+@{
+    ViewData["Title"] = "Randevu Oluştur";
+}
+
+<div class="container my-5" style="max-width: 700px;">
+    <div class="card shadow border-0">
+        <div class="card-header bg-primary text-white text-center p-4">
+            <h3 class="mb-1 fw-bold">Randevu Kayıt Formu</h3>
+            <p class="mb-0 text-white-50">@Model.KlinikAdı - @Model.DoktorAdSoyad</p>
+        </div>
+        <div class="card-body p-4">
+            <form action="/Home/RandevuKaydet" method="post">
+                <input type="hidden" asp-for="DoktorID" value="@Model.DoktorID" />
+
+                <h5 class="text-secondary border-bottom pb-2 mb-3 fw-bold">Hasta Bilgileri</h5>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">TC Kimlik Numarası</label>
+                        <input type="text" class="form-control" asp-for="TCKimlik" maxlength="11" required placeholder="11 haneli TC giriniz" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Adı Soyadı</label>
+                        <input type="text" class="form-control" asp-for="HastaAdSoyad" required placeholder="Ad ve Soyad" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Telefon Numarası</label>
+                        <input type="tel" class="form-control" asp-for="Telefon" required placeholder="05xx xxx xx xx" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Kan Grubu</label>
+                        <select class="form-select" asp-for="KanGrubu">
+                            <option value="A+">A Rh+</option>
+                            <option value="A-">A Rh-</option>
+                            <option value="B+">B Rh+</option>
+                            <option value="B-">B Rh-</option>
+                            <option value="0+">0 Rh+</option>
+                            <option value="0-">0 Rh-</option>
+                            <option value="AB+">AB Rh+</option>
+                            <option value="AB-">AB Rh-</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h5 class="text-secondary border-bottom pb-2 mb-3 fw-bold">Randevu Detayları</h5>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Randevu Tarihi ve Saati</label>
+                    <input type="datetime-local" class="form-control" asp-for="RandevuTarihi" required />
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Hastanın Şikayeti</label>
+                    <textarea class="form-control" asp-for="Şikayet" rows="3" placeholder="Lütfen şikayetinizi kısaca özetleyiniz..."></textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success w-100 py-2 fw-bold">Randevuyu Onayla ve Kaydet</button>
+                    <a href="/Home/Index" class="btn btn-light w-50 py-2">İptal Et</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,70 @@
+﻿@model List<HastaneRandevuSistemi.Models.GecmisRandevuViewModel>
+
+@{
+    ViewData["Title"] = "Hasta Randevu Geçmişi";
+}
+
+<div class="container my-5">
+    <div class="card shadow-sm border-0 p-4 mb-4 bg-light">
+        <h2 class="fw-bold text-primary mb-3">🔍 Hasta Randevu & Reçete Geçmişi Sorgulama</h2>
+        <form action="/Home/HastaGecmisi" method="get" class="row g-3 align-items-center">
+            <div class="col-md-6">
+                <input type="text" name="tcKimlik" class="form-control form-control-lg" placeholder="11 Haneli T.C. Kimlik Numaranızı Giriniz" maxlength="11" value="@ViewBag.ArananTC" required />
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">Sorgula</button>
+            </div>
+            <div class="col-md-3">
+                <a href="/Home/Index" class="btn btn-outline-secondary btn-lg w-100">Ana Sayfaya Dön</a>
+            </div>
+        </form>
+    </div>
+
+    @if (ViewBag.ArananTC != null && !string.IsNullOrEmpty(ViewBag.ArananTC))
+    {
+        <h3 class="fw-bold text-secondary mb-4">Sorgulama Sonuçları</h3>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="row g-4">
+                @foreach (var randevu in Model)
+                {
+                    <div class="col-12">
+                        <div class="card shadow-sm border-start border-primary border-4">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-3">
+                                    <div>
+                                        <h5 class="fw-bold text-dark mb-1">@randevu.KlinikAdı - @randevu.DoktorAdSoyad</h5>
+                                        <small class="text-muted">🗓️ @randevu.RandevuTarihi.ToString("dd.MM.yyyy HH:mm")</small>
+                                    </div>
+                                    <span class="badge bg-primary">Randevu ID: #@randevu.RandevuID</span>
+                                </div>
+
+                                <p class="card-text"><strong>🏥 Bildirilen Şikayet:</strong> @(string.IsNullOrEmpty(randevu.Şikayet) ? "Belirtilmemiş" : randevu.Şikayet)</p>
+
+                                <div class="mt-3 p-3 bg-light rounded border">
+                                    <h6 class="fw-bold text-success mb-2">💊 Doktor Reçetesi & İlaçlar</h6>
+                                    @if (!string.IsNullOrEmpty(randevu.İlaçListesi))
+                                    {
+                                        <p class="mb-1"><strong>Yazılan İlaçlar:</strong> @randevu.İlaçListesi</p>
+                                        <p class="mb-0 text-muted"><small><strong>Kullanım Talimatı:</strong> @randevu.KullanımTalimatı</small></p>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted italic"><small>Bu randevuya ait sisteme tanımlı bir reçete bulunmamaktadır.</small></span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning text-center" role="alert">
+                Girilen T.C. kimlik numarasına ait geçmiş bir randevu kaydı bulunamadı.
+            </div>
+        }
+    }
+</div>
